@@ -1,0 +1,124 @@
+.game { margin-top: 1.5rem; }
+.game__prompt { font-size: 1.1875rem; font-weight: 650; max-width: 34ch; }
+.verdict { min-height: 5.1em; margin-top: 1.1rem; max-width: 44ch; line-height: 1.45; }
+.verdict strong { font: 1.3em/1 var(--display); font-weight: 400; margin-right: 0.15em; }
+.game :is(output, b) { font-weight: inherit; }
+
+/* Thunder */
+.drums { display: flex; gap: clamp(0.5rem, 1.5vw, 1.1rem); margin-top: 1.3rem; }
+.drum { position: relative; width: clamp(5.4rem, 9.5vw, 8.2rem); transform-origin: bottom; }
+.drum svg { width: 100%; filter: drop-shadow(0 6px 0 rgb(0 0 0 / 0.18)); }
+.drum span { position: absolute; inset: 7% 0 auto; height: 40%; display: grid; place-items: center; font: clamp(1.4rem, 2.5vw, 2.1rem)/1 var(--display); color: var(--ink); }
+.drum:hover { filter: brightness(1.05); }
+.drum.is-struck span { color: var(--coral-dark); }
+
+/* Dojo */
+.dojo { position: relative; display: flex; flex-wrap: wrap; gap: 1rem 0.9rem; margin-top: 1.3rem; padding: 0.4rem 0; touch-action: pan-y; user-select: none; cursor: crosshair; }
+.word { position: relative; font: 1.45rem/1 var(--display); color: transparent; padding: 0.75rem 1.15rem 0.85rem; rotate: calc((var(--i) - 2.5) * 1.8deg * (1 - 2 * mod(var(--i), 2))); }
+.word::before, .word::after {
+  content: attr(data-word); position: absolute; inset: 0; display: grid; place-items: center; background: var(--paper); color: var(--ink);
+  border-radius: 0.8rem; box-shadow: inset 0 -0.3rem 0 var(--paper-edge); transition: transform 700ms cubic-bezier(0.3, 0, 0.7, 1), opacity 700ms;
+}
+.word::before { clip-path: polygon(0 0, 100% 0, 100% 38%, 0 62%); }
+.word::after { clip-path: polygon(0 62%, 100% 38%, 100% 100%, 0 100%); }
+.word:hover::before { transform: translate(2px, -2px); transition-duration: 120ms; }
+.word.is-cut { cursor: default; }
+.word.is-cut::before { transform: translate(34px, -46px) rotate(24deg); opacity: 0; }
+.word.is-cut::after { transform: translate(-26px, 74px) rotate(-30deg); opacity: 0; }
+@media (prefers-reduced-motion: no-preference) {
+  .word { animation: float 3.4s calc(var(--i) * -0.7s) ease-in-out infinite; }
+}
+@keyframes float { 50% { translate: 0 -7px; } }
+
+/* Factory */
+.machine { margin-top: 1.2rem; max-width: 29rem; padding: 1rem 1.1rem 1.1rem; border-radius: 1.4rem; background: #34346b; color: var(--paper); border: 4px solid var(--saffron); }
+.machine > output { display: block; width: fit-content; margin: 0 auto 0.9rem; padding: 0.4rem 1.2rem 0.5rem; border-radius: 0.8rem; background: var(--gold); color: var(--ink); font: 1.5rem/1.1 var(--display); }
+.machine__slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.6rem; text-align: center; font-size: 0.9375rem; }
+.slot b { display: grid; place-items: center; height: 3rem; margin-bottom: 0.25rem; border-radius: 0.8rem; border: 2px dashed color-mix(in oklab, var(--c), white 45%); font: 1.15rem/1 var(--display); }
+.slot b:not(:empty) { background: var(--c); border-style: solid; border-color: var(--c); }
+.pieces { display: flex; flex-wrap: wrap; gap: 0.8rem 0.6rem; margin-top: 1rem; }
+.pieces .chunky { padding-inline: 1em; }
+
+/* Clock */
+.safe { margin-top: 1.2rem; max-width: 27rem; padding: 1.1rem; border-radius: 1.4rem; background: #4a4c74; box-shadow: inset 0 0 0 5px #7d80a8; display: grid; gap: 0.75rem; color: var(--paper); }
+.safe__form { text-align: center; padding: 0.6rem; border-radius: 0.8rem; background: #2b2c4c; }
+.safe__form b { display: block; font: 2rem/1.1 var(--display); color: var(--gold); }
+.dial { display: grid; grid-template-columns: 3rem 1fr 3rem; align-items: center; border-radius: 0.8rem; color: var(--ink); background: linear-gradient(90deg, color-mix(in oklab, var(--c), black 12%), color-mix(in oklab, var(--c), white 62%) 50%, color-mix(in oklab, var(--c), black 12%)); }
+.dial__name { grid-column: 1 / -1; color: var(--paper); background: #4a4c74; padding: 0 0.3rem 0.2rem; font-size: 0.9375rem; font-weight: 600; }
+/* The label slides on every turn and must not swallow the next quick tap. */
+.dial output { pointer-events: none; text-align: center; font-weight: 750; line-height: 1.15; }
+.dial button { height: 2.9rem; font: 1.8rem/1 var(--display); padding-bottom: 0.2rem; }
+.dial button:hover { background: rgb(255 255 255 / 0.22); border-radius: 0.8rem; }
+
+/* Bridge */
+.planks { display: flex; flex-wrap: wrap; row-gap: 0.9rem; margin-top: 1.3rem; max-width: 33rem; }
+.plank { padding: 0.65rem 0.85rem 0.75rem; border-radius: 0.6rem; background: #9a5a2f; color: var(--paper); font: 1.25rem/1 var(--display); box-shadow: 0 0.35rem 0 #66391c; transition: background-color 500ms, box-shadow 500ms; }
+.gap { position: relative; width: 1.3rem; }
+.gap::before { content: ''; position: absolute; inset: -0.5rem calc(50% - 2px); border-radius: 4px; background: var(--ink); opacity: 0.18; transition: opacity 120ms, inset 160ms var(--out); }
+.gap:hover::before { opacity: 0.85; }
+.gap.is-cut::before { opacity: 1; background: var(--coral-dark); }
+.gap.is-cut { width: 2.4rem; }
+[data-state='won'] .is-subject { background: var(--coral-dark); box-shadow: 0 0.35rem 0 #85201f; }
+[data-state='won'] .is-predicate { background: var(--teal-dark); box-shadow: 0 0.35rem 0 #074a47; }
+
+/* Harbor */
+.bottle { position: relative; margin-top: 2.6rem; max-width: 27rem; padding: 0.7rem; border-radius: 2rem; border: 4px solid rgb(255 255 255 / 0.9); background: rgb(255 255 255 / 0.4); }
+.bottle::before { content: ''; position: absolute; left: 50%; bottom: 100%; translate: -50% 0; width: 3.2rem; height: 1.3rem; background: linear-gradient(#b8703d 55%, rgb(255 255 255 / 0.9) 55%); border-radius: 0.4rem 0.4rem 0 0; }
+.bottle p { padding: 1rem 1.2rem; border-radius: 1.4rem; background: var(--paper); font-size: 1.25rem; font-weight: 700; line-height: 1.7; }
+.bottle b { display: inline-block; min-width: 1.1em; height: 1.45em; margin: 0 0.1em; padding: 0 0.25em; border-radius: 0.35em; background: var(--gold); box-shadow: 0 0 0 2px #c98a10; text-align: center; vertical-align: middle; line-height: 1.35; }
+.signs { display: flex; gap: 0.9rem; margin-top: 1.1rem; }
+.signs .chunky { width: 3.6rem; height: 3.4rem; padding: 0; border-radius: 1.2rem; font: 1.9rem/1 var(--display); }
+
+/* Lighthouse */
+.case { display: grid; gap: 0.6rem; margin-top: 1.1rem; }
+.clue { padding: 0.8rem 1.1rem; border-radius: 1rem; background: var(--paper); color: var(--ink); text-align: left; line-height: 1.4; transition: background-color 160ms; }
+.clue:hover { background: #ffe9ae; }
+.clue.is-proof { background: var(--gold); }
+
+/* Customs */
+.passport { position: relative; margin-top: 1.2rem; max-width: 23rem; padding: 1.1rem 1.3rem 1rem; border-radius: 1.2rem; background: var(--paper); box-shadow: 0 0.45rem 0 var(--paper-edge); rotate: -1.5deg; }
+.passport__title { font-weight: 750; color: var(--leaf-dark); }
+.passport__word { font: 2.3rem/1.2 var(--display); text-align: center; margin: 0.6rem 0 0.9rem; }
+.passport__code { font-size: 0.9375rem; letter-spacing: 0.08em; overflow: hidden; color: var(--ink-soft); }
+.passport__stamp { position: absolute; right: 0.9rem; top: 0.9rem; padding: 0.2rem 0.8rem 0.3rem; border: 4px solid var(--violet-dark); border-radius: 0.7rem; color: var(--violet-dark); font: 1.5rem/1.1 var(--display); transform: rotate(-9deg); mix-blend-mode: multiply; }
+.passport__stamp:empty { display: none; }
+.passport__stamp.is-wrong { color: var(--coral-dark); border-color: var(--coral-dark); }
+.stamps { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 1.4rem; }
+
+/* Theater */
+.stars-game { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(2.2rem, 6vw, 4rem); margin-top: 1.1rem; }
+.stars-game > div { display: grid; gap: 0.7rem; }
+.stars-game button { position: relative; min-height: 3.9rem; padding: 0.6rem 0.9rem; border-radius: 1rem; background: rgb(255 255 255 / 0.13); box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.5); font-weight: 650; line-height: 1.25; transition: background-color 160ms; }
+.stars-game button:hover { background: rgb(255 255 255 / 0.22); }
+.stars-game button::after { content: '★'; position: absolute; top: 50%; translate: 0 -54%; color: var(--gold); font-size: 1.3rem; }
+.stars-game [data-left]::after { right: -0.65rem; }
+.stars-game [data-right]::after { left: -0.65rem; }
+.stars-game button[aria-pressed='true'], .stars-game button:disabled { background: var(--gold); color: var(--ink); }
+.stars-game button:disabled { cursor: default; }
+.stars-game svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.stars-game line { stroke: var(--gold); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 1; animation: draw 420ms var(--out) both; }
+@keyframes draw { from { stroke-dashoffset: 1; } }
+
+@media (max-aspect-ratio: 1), (max-height: 560px) {
+  /* The verdict takes the place of the instruction, so the game keeps still and the island keeps its room. */
+  .game { margin-top: 0.6rem; display: grid; grid-template-columns: minmax(0, 1fr); }
+  .game__prompt, .verdict { grid-area: 1 / 1; margin: 0; min-height: 0; max-width: none; align-self: end; font-size: 1rem; line-height: 1.38; }
+  .verdict { min-height: 4.15em; display: grid; align-content: end; }
+  .verdict:not(:empty) { display: block; }
+  .game[data-state] .game__prompt { visibility: hidden; }
+  .drums, .dojo, .pieces, .planks, .stars-game, .case, .machine, .safe, .passport { margin-top: 0.8rem; }
+  .bottle { margin-top: 2rem; }
+  .machine { padding: 0.8rem; }
+  .pieces { justify-content: space-between; }
+  .pieces .chunky { padding: 0.75em 0.7em; font-size: 0.9375rem; }
+  .drum { width: clamp(5.4rem, 25vw, 8rem); }
+  .word { font-size: 1.2rem; padding: 0.65rem 0.9rem 0.75rem; }
+  .plank { font-size: 1.1rem; padding-inline: 0.7rem; }
+  .gap { width: 1.15rem; }
+  .clue { padding: 0.65rem 0.9rem; font-size: 1rem; }
+  .safe { gap: 0.5rem; padding: 0.9rem; }
+  .safe__form { padding: 0.35rem; }
+  .safe__form b { display: inline; font-size: 1.5rem; margin-right: 0.3rem; }
+  .dial button { height: 2.75rem; }
+  .stars-game button { font-size: 0.9375rem; padding: 0.5rem 0.7rem; }
+}

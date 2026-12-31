@@ -1,0 +1,114 @@
+---
+import type { IslandId } from '../data/islands';
+import { challenges as c } from '../data/challenges';
+interface Props { id: IslandId; stop: number }
+const { id, stop } = Astro.props;
+const colors = ['var(--coral)', 'var(--teal)', 'var(--violet)'];
+const pieceColors = ['var(--coral-dark)', 'var(--azure)', 'var(--violet-dark)'];
+---
+
+<div class="game" data-game={id} data-stop-index={stop}>
+  <p class="game__prompt">{c[id].prompt}</p>
+
+  {id === 'thunder' && (
+    <div class="drums">
+      {c.thunder.plain.map((syllable, i) => (
+        <button class="drum" type="button" style={`--c:${colors[i]}`}>
+          <svg viewBox="0 0 120 112" aria-hidden="true">
+            <path d="M5 34v36c0 22 24 38 55 38s55-16 55-38V34Z" fill="var(--c)" />
+            <path d="m8 52 13 44 13-34 13 42 13-40 13 40 13-42 13 34 13-44" fill="none" stroke="var(--paper)" stroke-width="4" stroke-linejoin="round" />
+            <ellipse cx="60" cy="33" rx="59" ry="31" fill="#E09C18" /><ellipse cx="60" cy="31" rx="52" ry="25" fill="var(--paper)" />
+          </svg>
+          <span>{syllable}</span>
+        </button>
+      ))}
+    </div>
+  )}
+
+  {id === 'dojo' && (
+    <div class="dojo">
+      {c.dojo.words.map(({ text, kind }, i) => (
+        <button class="word" type="button" data-word={text} data-kind={kind} style={`--i:${i}`}><span>{text}</span></button>
+      ))}
+    </div>
+  )}
+
+  {id === 'factory' && (
+    <Fragment>
+      <div class="machine">
+        <output aria-label="Palabra fabricada">?</output>
+        <div class="machine__slots">
+          {c.factory.slots.map((slot, i) => <p class="slot" style={`--c:${pieceColors[i]}`}><b></b><span>{slot}</span></p>)}
+        </div>
+      </div>
+      <div class="pieces">
+        {c.factory.pieces.map(({ text, slot }) => <button class="piece chunky" type="button" aria-pressed="false" data-slot={slot} style={`--c:${pieceColors[slot]}`}>{text}</button>)}
+      </div>
+    </Fragment>
+  )}
+
+  {id === 'clock' && (
+    <div class="safe">
+      <p class="safe__form"><b>{c.clock.form}</b> {c.clock.verb}</p>
+      {c.clock.dials.map(({ name, options, start }, i) => (
+        <div class="dial" role="group" aria-label={name} style={`--c:${['var(--coral)', 'var(--saffron)'][i]}`}>
+          <span class="dial__name">{name}</span>
+          <button type="button" data-step="-1" aria-label={`${name}: anterior`}>‹</button>
+          <output>{options[start]}</output>
+          <button type="button" data-step="1" aria-label={`${name}: siguiente`}>›</button>
+        </div>
+      ))}
+      <button class="safe__open chunky" type="button" style="--c:var(--coral-dark)">Abrir</button>
+    </div>
+  )}
+
+  {id === 'bridge' && (
+    <p class="planks">
+      {c.bridge.words.map((word, i) => (
+        <Fragment>
+          {i > 0 && <button class="gap" type="button" data-at={i} aria-label={`Cortar entre «${c.bridge.words[i - 1]}» y «${word}»`} />}
+          <span class:list={['plank', i < c.bridge.answer ? 'is-subject' : 'is-predicate']}>{word}</span>
+        </Fragment>
+      ))}
+    </p>
+  )}
+
+  {id === 'harbor' && (
+    <Fragment>
+      <div class="bottle"><p>{c.harbor.before}<b aria-label="hueco"></b>{c.harbor.after}</p></div>
+      <div class="signs">
+        {c.harbor.options.map((sign, i) => <button class="sign chunky" type="button" data-sign={sign} aria-label={['coma', 'dos puntos', 'puntos suspensivos'][i]} style="--c:var(--coral-dark)">{sign}</button>)}
+      </div>
+    </Fragment>
+  )}
+
+  {id === 'lighthouse' && (
+    <div class="case">
+      {c.lighthouse.sentences.map((sentence) => <button class="clue" type="button">{sentence}</button>)}
+    </div>
+  )}
+
+  {id === 'customs' && (
+    <Fragment>
+      <div class="passport">
+        <p class="passport__title">Pasaporte</p>
+        <p class="passport__word">{c.customs.word}</p>
+        <p class="passport__code" aria-hidden="true">P&lt;LENGUA&lt;ALMOHADA&lt;&lt;&lt;&lt;&lt;&lt;&lt;&lt;</p>
+        <p class="passport__stamp"></p>
+      </div>
+      <div class="stamps">
+        {c.customs.options.map((origin, i) => <button class="stamp chunky" type="button" data-origin={origin} style={`--c:${['var(--coral-dark)', 'var(--leaf-dark)', 'var(--azure)'][i]}`}>{origin}</button>)}
+      </div>
+    </Fragment>
+  )}
+
+  {id === 'theater' && (
+    <div class="stars-game">
+      <svg aria-hidden="true"></svg>
+      <div>{c.theater.left.map((text) => <button type="button" data-left aria-pressed="false">{text}</button>)}</div>
+      <div>{c.theater.right.map((text) => <button type="button" data-right aria-pressed="false">{text}</button>)}</div>
+    </div>
+  )}
+
+  <p class="verdict" role="status"></p>
+</div>
