@@ -13,6 +13,7 @@ pnpm build     # type check and static site in dist/
 
 ## Before launch
 
+- `src/data/site.ts`: set `contactEmail`, shown in the privacy policy at `/privacidad` (the privacy policy URL for App Store Connect).
 - `src/data/site.ts`: paste the App Store link in `appStoreUrl`. Until then the page says "Muy pronto en el App Store".
 
 ## Where things are

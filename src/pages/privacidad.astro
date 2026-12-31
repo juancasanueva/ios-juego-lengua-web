@@ -1,0 +1,82 @@
+---
+import { Image } from 'astro:assets';
+import Wave from '../components/Wave.astro';
+import eneHappy from '../assets/characters/ene_happy_none.png';
+import { site } from '../data/site';
+import Layout from '../layouts/Layout.astro';
+import '../styles/policy.css';
+
+// Matches what the game and this site really do: review it whenever either starts storing or sending something new.
+const updated = new Date('2026-12-31T12:00:00Z');
+---
+
+<Layout title={`Política de privacidad · ${site.title}`} description={`${site.title} no recoge ningún dato. El progreso y las historias se guardan solo en el dispositivo.`}>
+  <header class="policy-top">
+    <a class="policy-top__home" href="/">Eñe</a>
+    <div>
+      <p>Política de privacidad</p>
+      <h1>El juego no recoge ningún dato</h1>
+    </div>
+    <Image src={eneHappy} alt="" width={320} densities={[1, 2]} loading="eager" />
+  </header>
+
+  <main class="paper policy">
+    <Wave color="var(--paper)" />
+    <p class="policy__lead">«{site.title}» es un juego de iPhone y iPad para aprender Lengua en sexto de Primaria. Funciona sin conexión y no tiene cuentas, anuncios, compras, herramientas de análisis ni rastreo.</p>
+    <p class="policy__date">Última actualización: <time datetime={updated.toISOString().slice(0, 10)}>{updated.toLocaleDateString('es-ES', { dateStyle: 'long', timeZone: 'Europe/Madrid' })}</time></p>
+
+    <section>
+      <h2>Qué guarda el juego</h2>
+      <p>Para poder seguir la partida, el juego guarda en el propio dispositivo:</p>
+      <ul>
+        <li>las estrellas, la tinta y los trajes conseguidos;</li>
+        <li>las respuestas acertadas y falladas, con su fecha, para preparar el repaso;</li>
+        <li>las historias escritas en la imprenta;</li>
+        <li>los ajustes de música, efectos, voz, lectura fácil e islas abiertas.</li>
+      </ul>
+      <p>Nada de esto se me envía, y no puedo verlo. El juego no pide el nombre, la edad ni el correo, y no usa la ubicación, la cámara, el micrófono, las fotos ni los contactos. La voz que lee en alto es la del propio dispositivo.</p>
+    </section>
+
+    <section>
+      <h2>Cuánto tiempo se guarda y cómo borrarlo</h2>
+      <p>Los datos permanecen en el dispositivo hasta que alguien los borra:</p>
+      <ul>
+        <li><strong>Para empezar de nuevo:</strong> en «Familias y docentes», el botón «Empezar de cero» borra las estrellas, la tinta, el cuaderno, los trajes y las historias. Los ajustes se conservan.</li>
+        <li><strong>Para borrar una historia:</strong> usa el botón de la papelera en la imprenta.</li>
+        <li><strong>Para borrarlo todo:</strong> elimina la app del dispositivo.</li>
+      </ul>
+      <p>Si el dispositivo hace copias de seguridad, en iCloud o en un ordenador, la partida puede formar parte de ellas. Esas copias las gestionan Apple y la persona dueña del dispositivo, y se borran desde sus ajustes.</p>
+    </section>
+
+    <section>
+      <h2>Niñas y niños</h2>
+      <p>El juego está pensado para niñas y niños, y por eso no recoge datos personales suyos ni de nadie. No hay chat, perfiles públicos ni forma de compartir las historias desde el juego.</p>
+    </section>
+
+    <section>
+      <h2>Otras empresas</h2>
+      <p>No comparto ni vendo datos, y el juego no incluye código de otras empresas.</p>
+      <p>Apple gestiona la descarga y trata esos datos según <a href="https://www.apple.com/es/legal/privacy/es/">su propia política de privacidad</a>. Si en los ajustes del dispositivo se ha aceptado compartir análisis con los desarrolladores, Apple puede facilitarme estadísticas de uso e informes de fallos que no me permiten saber quién es nadie.</p>
+      <p>El juego tiene dos enlaces que llevan fuera de él: «Más juegos» abre la App Store y «Política de privacidad» abre esta página.</p>
+    </section>
+
+    <section>
+      <h2>Esta página web</h2>
+      <p>Esta web no usa cookies, anuncios ni herramientas de análisis, y no guarda lo que haces en los minijuegos. Está alojada en Vercel, que, para mostrar la página y protegerla de ataques, recibe datos técnicos de cada visita, como la dirección IP y el tipo de navegador. La base legal es el interés legítimo en que la web funcione y sea segura. Vercel es una empresa de Estados Unidos y puede tratar esos datos fuera de la Unión Europea, como explica en <a href="https://vercel.com/legal/privacy-notice">su aviso de privacidad</a>.</p>
+    </section>
+
+    <section>
+      <h2>{site.contactEmail ? 'Responsable, derechos y contacto' : 'Responsable y derechos'}</h2>
+      <p>El responsable es Juan Casanueva, desarrollador del juego.{site.contactEmail && <> Para cualquier pregunta sobre privacidad, o para ejercer los derechos de acceso, rectificación, supresión, oposición, limitación y portabilidad, escribe a <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.</>}</p>
+      <p>{site.contactEmail && 'Si escribes, usaré tu correo solo para responderte y lo borraré cuando ya no haga falta. '}Si crees que tus datos no se han tratado bien, puedes reclamar ante la <a href="https://www.aepd.es">Agencia Española de Protección de Datos</a>.</p>
+      <p>Como el juego no me envía nada, no tengo datos de la partida que pueda consultar o borrar: eso se hace siempre desde el dispositivo.</p>
+    </section>
+
+    <section>
+      <h2>Cambios</h2>
+      <p>Si el juego o la web cambian en algo que afecte a la privacidad, actualizaré esta página y su fecha antes de publicar el cambio.</p>
+    </section>
+
+    <p class="policy__back"><a class="chunky" style="--c: var(--teal-dark)" href="/">Volver a las islas</a></p>
+  </main>
+</Layout>

@@ -1,0 +1,37 @@
+/* A document to read, not a scene: the voyage's sky on top, then plain paper. */
+.policy-top {
+  display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: clamp(1rem, 5vw, 5rem);
+  padding: max(0.9rem, env(safe-area-inset-top)) var(--gutter) 0; background: #7fd3f5;
+}
+.policy-top__home {
+  grid-column: 1 / -1; justify-self: start; padding: 0.45rem 1rem 0.5rem; border-radius: 2rem;
+  background: var(--paper); box-shadow: 0 0.22rem 0 var(--paper-edge); font: 1.45rem/1.1 var(--display); text-decoration: none;
+}
+.policy-top > div { padding: clamp(2.5rem, 6vw, 5.5rem) 0 clamp(4.5rem, 9vw, 9rem); }
+.policy-top p { font-size: 1.125rem; font-weight: 700; }
+.policy-top h1 { margin-top: 0.7rem; max-width: 13ch; font-size: clamp(2.6rem, 6.2vw, 5.75rem); letter-spacing: -0.01em; }
+.policy-top img { width: clamp(8rem, 24vw, 20rem); margin-bottom: clamp(1rem, 3vw, 3rem); }
+
+.policy { padding: clamp(2.5rem, 5vw, 4.5rem) var(--gutter) clamp(4rem, 8vw, 7rem); font-size: 1.125rem; overflow-wrap: break-word; }
+.policy__lead { max-width: 44ch; font-size: clamp(1.25rem, 1.8vw, 1.6rem); line-height: 1.4; font-weight: 600; }
+.policy__date { margin-top: 1.2rem; color: var(--ink-soft); }
+.policy section { display: grid; grid-template-columns: minmax(0, 17rem) minmax(0, 64ch); column-gap: clamp(2rem, 6vw, 6rem); margin-top: clamp(2.75rem, 5vw, 4.5rem); }
+.policy h2 { grid-row: 1 / span 9; font-size: clamp(1.6rem, 2.1vw, 2rem); line-height: 1.08; }
+.policy section > :not(h2) { grid-column: 2; }
+.policy section > * + *:not(h2 + *) { margin-top: 0.9rem; }
+.policy ul { list-style: disc; padding-left: 1.2em; }
+.policy li + li { margin-top: 0.4rem; }
+.policy li::marker { color: var(--coral-dark); }
+.policy section a { font-weight: 650; }
+.policy__back { margin-top: clamp(3rem, 6vw, 5rem); }
+
+@media (max-width: 860px) {
+  .policy section { grid-template-columns: minmax(0, 1fr); }
+  .policy h2 { grid-row: auto; margin-bottom: 0.8rem; }
+  .policy section > :not(h2) { grid-column: 1; }
+}
+@media (max-width: 520px) {
+  .policy-top { grid-template-columns: 1fr; }
+  .policy-top > div { padding: 2rem 0 0; }
+  .policy-top img { width: 9rem; margin: 0.5rem 0 1.5rem; justify-self: end; }
+}
