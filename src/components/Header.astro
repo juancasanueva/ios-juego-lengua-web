@@ -1,0 +1,23 @@
+---
+import { islands } from '../data/islands';
+const stops = [{ href: '#historia', label: 'La historia' }, ...islands.map(({ id, title }) => ({ href: `#${id}`, label: title })), { href: '#guarida', label: 'Guarida del Gran Borrón' }];
+---
+
+<a class="skip" href="#cuaderno">Saltar el viaje por las islas</a>
+<header class="top">
+  <a class="top__brand" href="#inicio" aria-label="Eñe, volver al inicio">Eñe</a>
+  <p class="stars" role="status" aria-label="0 de 9 islas ganadas">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 1.8 3.1 6.6 7.2.9-5.3 5 1.4 7.1L12 17.9l-6.4 3.5L7 14.3l-5.3-5 7.2-.9Z"></path></svg>
+    <span aria-hidden="true"><b>0</b>/9</span>
+  </p>
+  <button class="sound" type="button" aria-pressed="false">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l6 5V4L7 9Z"></path><path class="sound__on" d="M16 8.5a5 5 0 0 1 0 7M18.6 6a8.5 8.5 0 0 1 0 12"></path><path class="sound__off" d="m16.5 9.5 5 5m0-5-5 5"></path></svg>
+    Sonido
+  </button>
+  <a class="top__families" href="#familias">Familias y docentes</a>
+</header>
+<nav class="route" aria-label="Paradas del viaje">
+  <ol>
+    {stops.map(({ href, label }, i) => <li><a href={href} data-to={i + 1}><span>{label}</span></a></li>)}
+  </ol>
+</nav>

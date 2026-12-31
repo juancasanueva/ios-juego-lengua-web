@@ -1,0 +1,11 @@
+---
+import { site } from '../data/site';
+---
+
+{
+  site.appStoreUrl ? (
+    <a class="chunky" style="--c: var(--coral-dark)" href={site.appStoreUrl}>Descargar en el App Store</a>
+  ) : (
+    <p class="soon">Muy pronto en el App Store</p>
+  )
+}

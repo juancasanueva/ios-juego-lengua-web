@@ -1,0 +1,128 @@
+.sky { position: fixed; z-index: -2; inset: 0; height: 100lvh; background: linear-gradient(#38a9ea, #fff1d0); }
+#mundo { position: fixed; z-index: -1; inset: 0; width: 100%; height: 100lvh; opacity: 0; transition: opacity 900ms ease-out; pointer-events: none; }
+.has-world #mundo { opacity: 1; }
+
+.stop { position: relative; height: 200svh; color: var(--ink); }
+.stop[data-text='light'] { color: var(--paper); }
+.hero { height: 130svh; }
+.story { height: 280svh; }
+.lair { height: 210svh; }
+.stop__pin {
+  position: sticky; top: 0; min-height: 100svh; display: grid; align-items: center; align-content: center;
+  padding: 5rem var(--gutter) 2.5rem; overflow: clip;
+}
+.panel { width: 100%; max-width: min(34rem, 45vw); }
+.is-flipped .panel { margin-left: auto; }
+.panel__topic { margin-top: 1rem; font-size: 1.2rem; font-weight: 600; }
+
+/* The rendered pictures stand in for the 3D world until it is ready, or for good without WebGL. */
+.stop__art { position: absolute; z-index: -1; right: 4vw; top: 50%; width: min(46vw, 90svh); translate: 0 -50%; transition: opacity 500ms; }
+.is-flipped .stop__art { right: auto; left: 4vw; }
+.has-world .stop__art, .js:not(.no-world) .stop:not(.hero) .stop__art { opacity: 0; visibility: hidden; }
+
+/* Hero: the mascot is the letter, and the virgulilla turns "Ene" into "Eñe". */
+.wordmark { display: flex; align-items: baseline; font-size: clamp(6rem, min(21.5vw, 42svh), 23rem); line-height: 0.8; margin-left: -0.05em; color: var(--paper); }
+.wordmark__e { text-shadow: 0 0.035em 0 color-mix(in oklab, var(--paper-edge), var(--ink) 12%); }
+.wordmark__n { position: relative; width: 1.06em; height: 0.66em; margin: 0 -0.17em; flex: none; }
+.wordmark__n img { position: absolute; left: 0; bottom: -0.085em; width: 100%; max-width: none; }
+.hero__sub { display: block; white-space: nowrap; font-size: clamp(1.8rem, min(6.2vw, 12svh), 6.4rem); margin-top: 0.28em; }
+.hero__blot { position: relative; display: inline-block; }
+/* Three drips of ink that the villain leaves on the title. */
+.hero__blot::after {
+  content: ''; position: absolute; inset: 68% 0 auto; height: 0.72em; transform-origin: top;
+  background:
+    radial-gradient(circle closest-side, var(--ink) 96%, #0000) 21.5% 58% / 0.13em 0.13em,
+    linear-gradient(var(--ink), var(--ink)) 21.6% 0 / 0.075em 0.4em,
+    radial-gradient(circle closest-side, var(--ink) 96%, #0000) 53.5% 100% / 0.16em 0.16em,
+    linear-gradient(var(--ink), var(--ink)) 53.4% 0 / 0.09em 0.64em,
+    radial-gradient(circle closest-side, var(--ink) 96%, #0000) 86.5% 36% / 0.11em 0.11em,
+    linear-gradient(var(--ink), var(--ink)) 86.4% 0 / 0.065em 0.24em;
+  background-repeat: no-repeat;
+}
+.hero .lead { margin-top: 1.6rem; max-width: 33ch; font-weight: 550; }
+.hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.6rem; margin-top: 1.8rem; font-size: 1.125rem; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .wordmark__e { animation: rise 900ms var(--out) both; }
+  .wordmark__e:last-child { animation-delay: 120ms; }
+  .wordmark__n > img:first-child { animation: rise 900ms 60ms var(--out) both; }
+  .wordmark__tilde { animation: land 1300ms 650ms cubic-bezier(0.22, 1, 0.36, 1) both, sway 3.6s 2.1s ease-in-out infinite; transform-origin: 50% 16%; }
+  .hero__sub { animation: rise 900ms 260ms var(--out) both; }
+  .hero__blot::after { animation: drip 1500ms 1500ms cubic-bezier(0.5, 0, 0.3, 1) both; }
+  .hero .lead { animation: rise 900ms 380ms var(--out) both; }
+  .hero__actions { animation: rise 900ms 480ms var(--out) both; }
+}
+@keyframes rise { from { opacity: 0; transform: translateY(0.35em); } }
+@keyframes land {
+  from { opacity: 0; transform: translate(150%, -120%) rotate(900deg) scale(0.7); }
+  20% { opacity: 1; }
+}
+@keyframes sway { 50% { transform: translateY(-2.5%) rotate(5deg); } }
+@keyframes drip { from { transform: scaleY(0); } }
+
+/* Story: the ink swallows words while you read. */
+.story .lead { margin-top: 1.4rem; font-size: clamp(1.25rem, 1.9vw, 1.75rem); max-width: 27ch; }
+.story__ask { margin-top: 1.6rem; max-width: 34ch; font-size: 1.125rem; }
+.blot { position: relative; display: inline-block; }
+.blot::after {
+  content: ''; position: absolute; inset: -0.08em -0.2em -0.05em; background: #0a0a1a; border-radius: 48% 52% 41% 59% / 62% 44% 56% 38%;
+  transform: scale(0) rotate(-14deg); transition: transform 520ms var(--out);
+}
+.blot:nth-of-type(even)::after { border-radius: 57% 43% 60% 40% / 41% 63% 37% 59%; }
+.blot.is-blotted::after { transform: rotate(-2deg); }
+
+/* Lair */
+.rub { position: relative; margin-top: 2.9rem; }
+.rub__under { padding: 1.7rem 1.8rem 2.1rem; background: var(--paper); color: var(--ink); border-radius: 1.5rem; box-shadow: 0 0.5rem 0 var(--paper-edge); display: grid; gap: 0.8rem; justify-items: start; }
+.rub__title { font: 1.6rem/1.05 var(--display); }
+.rub canvas { position: absolute; inset: -2.5rem; width: calc(100% + 5rem); height: calc(100% + 5rem); max-width: none; cursor: grab; touch-action: pan-y; transition: opacity 500ms; }
+.rub.is-clean canvas { opacity: 0; pointer-events: none; }
+html:not(.js) .rub canvas { display: none; }
+
+/* Route: one dot per stop, a star for every island won. */
+.route { position: fixed; z-index: 15; right: clamp(0.75rem, 1.6vw, 1.75rem); top: 50%; translate: 0 -50%; opacity: 0; visibility: hidden; transition: opacity 300ms, visibility 300ms; }
+.in-voyage .route { opacity: 1; visibility: visible; }
+.route a { position: relative; display: grid; place-items: center; width: 26px; height: 30px; }
+.route a::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 0 2px var(--ink); transition: transform 260ms var(--out), background-color 260ms; }
+.route a[aria-current]::before { transform: scale(1.75); }
+.route a.is-won::before { background: var(--saffron); }
+.route span {
+  position: absolute; right: calc(100% + 0.5rem); white-space: nowrap; padding: 0.35rem 0.75rem; border-radius: 0.6rem; background: var(--ink); color: var(--paper);
+  font-size: 0.9375rem; font-weight: 600; opacity: 0; translate: 6px; pointer-events: none; transition: opacity 160ms, translate 160ms var(--out);
+}
+.route a:is(:hover, :focus-visible) span { opacity: 1; translate: 0; }
+
+/* Phones: the island above, the game below. */
+@media (max-width: 900px) { .route { display: none; } }
+@media (max-aspect-ratio: 1) {
+  .stop__pin { align-content: end; padding: 4.5rem var(--gutter) max(1.6rem, env(safe-area-inset-bottom)); }
+  .panel, .hero__copy { width: 100%; max-width: 36rem; margin-inline: auto; }
+  .is-flipped .panel { margin-inline: auto; }
+  .panel__topic { margin-top: 0.5rem; font-size: 1.0625rem; }
+  .stop h2 { font-size: clamp(1.95rem, 8.6vw, 3.2rem); }
+  .stop__art, .is-flipped .stop__art { left: 50%; right: auto; top: 26svh; translate: -50% -50%; width: min(80vw, 42svh); }
+  .wordmark { font-size: clamp(7rem, 38vw, 15rem); }
+  .hero__sub { font-size: clamp(2.2rem, 11.4vw, 4.6rem); }
+  .hero .lead { margin-top: 1rem; }
+  .hero__actions { margin-top: 1.2rem; }
+}
+@media (min-aspect-ratio: 1) and (max-height: 780px) {
+  .panel h2 { font-size: clamp(2rem, 7svh, 3.4rem); }
+  .panel .game { margin-top: 1rem; }
+  .panel__topic { margin-top: 0.6rem; }
+}
+/* Phones on their side keep the two columns, with less air. */
+@media (min-aspect-ratio: 1) and (max-height: 560px) {
+  .stop__pin { padding-top: 4rem; padding-bottom: 1.2rem; }
+  .stop h2 { font-size: 2rem; }
+  .stop .lead { font-size: 1rem; margin-top: 0.7rem; }
+  .hero .lead { max-width: 28ch; }
+  .hero__actions { margin-top: 0.9rem; font-size: 1rem; }
+}
+@media (max-width: 480px) and (max-height: 740px) {
+  .stop__pin { padding-bottom: 1rem; }
+  .stop h2 { font-size: 1.8rem; }
+  .story .lead { font-size: 1.125rem; margin-top: 0.8rem; }
+  .story__ask { font-size: 1rem; margin-top: 0.8rem; }
+  .hero .lead { font-size: 1.0625rem; }
+}

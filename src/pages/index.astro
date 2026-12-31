@@ -1,0 +1,20 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Header from '../components/Header.astro';
+import Voyage from '../components/Voyage.astro';
+---
+
+<Layout>
+  <Header />
+  <main>
+    <Voyage />
+  </main>
+</Layout>
+
+<script>
+  import '../scripts/voyage';
+  import '../scripts/games';
+  import '../scripts/rub';
+  import { setUpSound } from '../scripts/sound';
+  setUpSound(document.querySelector<HTMLButtonElement>('.sound')!);
+</script>

@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { islands, skies } from '../data/islands';
+import { site } from '../data/site';
+import body from '../assets/characters/logo_body.png';
+import tilde from '../assets/characters/logo_tilde.png';
+import borron from '../assets/characters/borron_angry.png';
+import Challenge from './Challenge.astro';
+import Store from './Store.astro';
+
+const art = import.meta.glob<{ default: ImageMetadata }>('../assets/islands/*.png', { eager: true });
+const picture = (id: string) => art[`../assets/islands/${id}.png`].default;
+// Words that the ink swallows while the story is read, and when.
+const tale: [string, number?][] = [['Lo'], ['cubrió', 0.5], ['todo', 0.42], ['de'], ['tinta,'], ['y'], ['las'], ['palabras', 0.3], ['empezaron'], ['a'], ['desaparecer.', 0.58]];
+const plain: [string, number?][] = [['Sin'], ['palabras', 0.34], ['no'], ['hay'], ['cuentos,', 0.46], ['ni'], ['chistes,', 0.54], ['ni'], ['canciones.', 0.62], ['¡Ni'], ['siquiera'], ['se'], ['puede'], ['pedir'], ['una'], ['croqueta!', 0.7]];
+---
+
+<div class="sky" aria-hidden="true"></div>
+<canvas id="mundo" aria-hidden="true"></canvas>
+
+<div id="viaje">
+  <section class="stop hero" id="inicio" data-stop="0" data-top={skies.hero.top} data-bottom={skies.hero.bottom} data-text={skies.hero.text}>
+    <div class="stop__pin">
+      <div class="hero__copy">
+        <h1>
+          <span class="sr-only">{site.title}</span>
+          <span class="wordmark" aria-hidden="true">
+            <span class="wordmark__e">E</span>
+            <span class="wordmark__n">
+              <Image src={body} alt="" width={640} loading="eager" fetchpriority="high" />
+              <Image class="wordmark__tilde" src={tilde} alt="" width={640} loading="eager" fetchpriority="high" />
+            </span>
+            <span class="wordmark__e">e</span>
+          </span>
+          <span class="hero__sub" aria-hidden="true">y el Gran <span class="hero__blot">Borrón</span></span>
+        </h1>
+        <p class="lead">El juego de iPhone y iPad para aprender Lengua en sexto de Primaria. Nueve islas hechas de libros y un villano hecho de tinta.</p>
+        <div class="hero__actions">
+          <a class="chunky" style="--c: var(--coral-dark)" href="#historia">Empezar el viaje</a>
+          <Store />
+        </div>
+      </div>
+      <Image class="stop__art" src={picture('home')} alt="La casa de Eñe, un tintero sobre un libro" width={900} />
+    </div>
+  </section>
+
+  <section class="stop story" id="historia" data-stop="1" data-top={skies.story.top} data-bottom={skies.story.bottom} data-text={skies.story.text}>
+    <div class="stop__pin">
+      <div class="panel">
+        <h2>Anoche llegó el Gran Borrón</h2>
+        {[tale, plain].map((sentence) => <p class="lead">{sentence.map(([word, at]) => <>{at ? <span class="blot" data-blot={at}>{word}</span> : word}{' '}</>)}</p>)}
+        <p class="story__ask">Eñe tiene su virgulilla. Tú, algo mejor: tu cabeza. Juega y devuelve el color a cada isla.</p>
+      </div>
+      <Image class="stop__art" src={borron} alt="El Gran Borrón, una mancha de tinta con muy mal genio" width={768} />
+    </div>
+  </section>
+
+  {islands.map((island, i) => (
+    <section class:list={['stop', 'island', i % 2 && 'is-flipped']} id={island.id} data-stop={i + 2} data-top={island.sky.top} data-bottom={island.sky.bottom} data-text={island.sky.text}>
+      <div class="stop__pin">
+        <div class="panel">
+          <h2>{island.title}</h2>
+          <p class="panel__topic">{island.topic}</p>
+          <Challenge id={island.id} stop={i + 2} />
+        </div>
+        <Image class="stop__art" src={picture(island.id)} alt="" width={900} />
+      </div>
+    </section>
+  ))}
+
+  <section class="stop lair" id="guarida" data-stop="11" data-top={skies.lair.top} data-bottom={skies.lair.bottom} data-text={skies.lair.text}>
+    <div class="stop__pin">
+      <div class="panel">
+        <h2>Guarida del Gran Borrón</h2>
+        <p class="panel__topic">En la batalla final, cada fallo te salpica la pantalla. Frota para limpiarla.</p>
+        <div class="rub">
+          <div class="rub__under">
+            <p class="rub__title">¿De qué está hecho el Gran Borrón?</p>
+            <p>Solo lo sabe quien llega al final. Y no es lo que parece.</p>
+            <p data-tally>Esta es solo una muestra. En el juego te esperan las nueve islas enteras.</p>
+            <a class="chunky" style="--c: var(--coral-dark)" href="#descarga">Quiero saberlo</a>
+          </div>
+          <canvas aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <Image class="stop__art" src={picture('blot')} alt="El Gran Borrón en su guarida" width={900} />
+    </div>
+  </section>
+</div>
