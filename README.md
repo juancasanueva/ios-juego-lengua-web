@@ -7,7 +7,7 @@ Landing page for the iPhone and iPad game, built with Astro and three.js. Scroll
 ```sh
 pnpm install
 pnpm dev       # http://localhost:4321
-pnpm test      # voyage geometry and challenge data
+pnpm test      # voyage geometry, challenge data and asset scripts
 pnpm build     # type check and static site in dist/
 ```
 

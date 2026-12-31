@@ -16,6 +16,8 @@ from kit import camera, light, render, reset, setup_render
 for layer in ("body", "tilde"):
     reset()
     ene("happy")
+    if "tilde" not in bpy.data.objects:
+        raise RuntimeError("the game no longer has a mesh named tilde, so the wordmark cannot be split")
     for o in bpy.data.objects:
         if o.type == "MESH":
             o.hide_render = (o.name == "tilde") != (layer == "tilde")
