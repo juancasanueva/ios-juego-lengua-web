@@ -1,5 +1,6 @@
 @import './voyage.css';
 @import './games.css';
+@import './house.css';
 
 :root {
   /* Same palette as the game (tools/blender/kit.py). */

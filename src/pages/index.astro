@@ -1,6 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import Header from '../components/Header.astro';
+import House from '../components/House.astro';
 import Voyage from '../components/Voyage.astro';
 ---
 
@@ -8,6 +9,7 @@ import Voyage from '../components/Voyage.astro';
   <Header />
   <main>
     <Voyage />
+    <House />
   </main>
 </Layout>
 
@@ -15,6 +17,7 @@ import Voyage from '../components/Voyage.astro';
   import '../scripts/voyage';
   import '../scripts/games';
   import '../scripts/rub';
+  import '../scripts/house';
   import { setUpSound } from '../scripts/sound';
   setUpSound(document.querySelector<HTMLButtonElement>('.sound')!);
 </script>

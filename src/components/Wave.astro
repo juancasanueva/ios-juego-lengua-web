@@ -1,0 +1,9 @@
+---
+/** A row of virgulillas that cuts one section into the next. */
+interface Props { color: string }
+const { color } = Astro.props;
+---
+
+<svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true" style={`color:${color}`}>
+  <path fill="currentColor" d="M0 34C50 0 100 0 150 26S250 60 300 34 400 0 450 26 550 60 600 34 700 0 750 26 850 60 900 34 1000 0 1050 26 1150 60 1200 34V61H0Z"></path>
+</svg>

@@ -1,0 +1,136 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { blocks, islands, type Block } from '../data/islands';
+import { dice } from '../data/dice';
+import { outfits } from '../data/outfits';
+import { site } from '../data/site';
+import Store from './Store.astro';
+import Wave from './Wave.astro';
+import map from '../assets/shots/map.png';
+import factory from '../assets/shots/factory.png';
+import clock from '../assets/shots/clock.png';
+import theater from '../assets/shots/theater.png';
+import battle from '../assets/shots/battle.png';
+import notebook from '../assets/shots/notebook.png';
+import hero from '../assets/characters/ene_hero_none.png';
+
+const people = import.meta.glob<{ default: ImageMetadata }>('../assets/characters/ene_*.png', { eager: true });
+const person = (name: string) => people[`../assets/characters/ene_${name}.png`].default;
+const first = outfits[0];
+const shots = [
+  { src: factory, alt: 'Fábrica de Palabras: inter-, nacion y -al forman «internacional»' },
+  { src: clock, alt: 'Torre del Tiempo: diales de persona y tiempo para «jugaste»' },
+  { src: map, alt: 'Mapa del archipiélago con la casa de Eñe' },
+  { src: theater, alt: 'Teatro de la Luna: frases y figuras literarias unidas por estrellas' },
+  { src: battle, alt: 'Batalla final con la pantalla salpicada de tinta' },
+];
+---
+
+<section class="paper notebook" id="cuaderno">
+  <Wave color="var(--paper)" />
+  <div class="notebook__text">
+    <h2>Aquí <s>suspender</s> equivocarse tiene premio</h2>
+    <p class="lead">Cada fallo se guarda como un borrón en el cuaderno, con la regla que lo explica, y vuelve a salir más adelante. Corregirlo vale más que acertar a la primera.</p>
+    <dl class="prices">
+      <div><dt>Acertar</dt><dd>10 gotas</dd></div>
+      <div class="is-best"><dt>Corregir un borrón</dt><dd>20 gotas</dd></div>
+    </dl>
+    <p>La tinta dorada se gasta en el armario de Eñe. Lo que ya sale bien se repasa cada vez más espaciado.</p>
+  </div>
+  <Image class="phone notebook__phone" src={notebook} alt="Cuaderno de borrones: «¡3 borrones menos!»" width={402} densities={[1, 2]} />
+</section>
+
+<section class="shots" aria-label="Pantallas del juego">
+  <Wave color="#FFB627" />
+  <ul>
+    {shots.map(({ src, alt }) => <li><Image class="phone" src={src} alt={alt} width={402} densities={[1, 2]} /></li>)}
+  </ul>
+</section>
+
+<section class="press" id="imprenta">
+  <Wave color="var(--violet-dark)" />
+  <h2>Y al final, una hoja en blanco</h2>
+  <p class="lead">En la imprenta se lanzan tres dados y se escribe la historia que sugieren. Una lista ayuda a repasarla antes de publicarla.</p>
+  <div class="dice" aria-hidden="true">
+    {dice.map(({ title, faces }, i) => <div class="die" style={`--turn:0;--c:${['var(--coral-dark)', 'var(--azure)', '#7A3FC0'][i]}`}><span>{title}</span><b>{faces[[1, 4, 1][i]]}</b></div>)}
+  </div>
+  <p class="press__story" data-story role="status">Una inventora despistada, en un barco de papel, y el tiempo se ha parado.</p>
+  <button class="chunky" type="button" data-roll style="--c: var(--gold); --on: var(--ink)">Lanzar los dados</button>
+</section>
+
+<section class="wardrobe" id="armario">
+  <Wave color="#A62A38" />
+  <div class="wardrobe__stage">
+    {outfits.map(({ id, name }, i) => <Image data-look={id} hidden={i > 0} src={person(`happy_${id}`)} alt={`Eñe con el traje «${name}»`} width={512} loading="lazy" />)}
+  </div>
+  <div class="wardrobe__text">
+    <h2>Eñe se viste de clásico</h2>
+    <div class="wardrobe__card" aria-live="polite">
+      <p class="wardrobe__name" data-name>{first.name}</p>
+      <p class="wardrobe__author" data-author>{first.author}</p>
+      <p data-fact>{first.fact}</p>
+    </div>
+    <ul>
+      {outfits.map(({ id, name }, i) => (
+        <li><button type="button" data-outfit={id} aria-pressed={i === 0 ? 'true' : 'false'} aria-label={name}><Image src={person(`idle_${id}`)} alt="" width={128} densities={[1, 2]} /></button></li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="paper families" id="familias">
+  <Wave color="var(--paper)" />
+  <header>
+    <h2>Familias y docentes</h2>
+    <p class="lead">Nueve islas que siguen el currículo de Lengua Castellana y Literatura del tercer ciclo de Primaria en la Comunidad de Madrid (<a href={site.decree}>Decreto 61/2022</a>).</p>
+  </header>
+
+  <div class="syllabus">
+    {(Object.keys(blocks) as Block[]).map((block) => (
+      <section>
+        <h3><span>Bloque {block}</span> {blocks[block]}</h3>
+        <ul>
+          {islands.filter((island) => island.block === block).map(({ id, topic, title, levels }) => (
+            <li>
+              <h4><a href={`#${id}`}>{topic}</a> <span>{title}</span></h4>
+              <ol>{levels.map((level) => <li>{level}</li>)}</ol>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <div class="promises">
+    <div class="promises__sin">
+      <ul>
+        <li>Sin anuncios</li><li>Sin compras</li><li>Sin cuentas</li><li>Sin conexión</li><li>Sin recoger datos</li>
+      </ul>
+      <p>Repetir una palabra al empezar cada verso se llama anáfora.</p>
+    </div>
+    <div class="promises__more">
+      <h3>Para usarlo en clase</h3>
+      <p>La zona de familias y docentes muestra el progreso por bloque del currículo y permite abrir todas las islas para trabajar un contenido concreto.</p>
+      <h3>Para leer mejor</h3>
+      <p>Una voz lee las preguntas en alto, y la lectura fácil da más espacio entre letras y líneas.</p>
+      <h3>Lo que no hace</h3>
+      <p>No sustituye el debate, la lectura compartida, la expresión oral ni los trabajos de investigación. Eso sigue siendo cosa del aula.</p>
+    </div>
+  </div>
+</section>
+
+<section class="download" id="descarga">
+  <Wave color="#7FD3F5" />
+  <Image src={hero} alt="Eñe con la virgulilla en alto" width={512} densities={[1, 2]} />
+  <div>
+    <h2>Las islas necesitan su color</h2>
+    <Store />
+    <p>{site.requirements}</p>
+  </div>
+  <footer>
+    <p>{site.title}</p>
+    <p><a href={site.moreGames}>Más juegos</a></p>
+    <p><a href="#inicio">Volver al tintero</a></p>
+  </footer>
+</section>
