@@ -1,6 +1,6 @@
 # Eñe y el Gran Borrón: website
 
-Landing page for the iPhone and iPad game, built with Astro and three.js. Scrolling flies through the game's real 3D archipelago; every island can be won with a small version of its minigame.
+Landing page for the iPhone and iPad game, live at https://ene.juancasanueva.com, built with Astro and three.js. Scrolling flies through the game's real 3D archipelago; every island can be won with a small version of its minigame.
 
 ## Run it
 
@@ -14,7 +14,6 @@ pnpm build     # type check and static site in dist/
 ## Before launch
 
 - `src/data/site.ts`: paste the App Store link in `appStoreUrl`. Until then the page says "Muy pronto en el App Store".
-- `astro.config.mjs`: set `site` to the public address, needed by the social card.
 
 ## Where things are
 

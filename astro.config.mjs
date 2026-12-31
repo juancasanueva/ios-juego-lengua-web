@@ -1,8 +1,8 @@
 import { defineConfig } from 'astro/config';
 
 export default defineConfig({
-  // Set `site` to the public address before launch: social cards need absolute URLs.
-  // site: 'https://…',
+  // Social cards and the canonical link need the absolute address.
+  site: 'https://ene.juancasanueva.com',
   devToolbar: { enabled: false },
   vite: { build: { chunkSizeWarningLimit: 800 } },
 });
